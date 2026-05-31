@@ -1,0 +1,31 @@
+# Parent Class
+class Instrument:
+    def __init__(self, name):
+        self.name = name
+    
+    def play_sound(self):
+        # Raising this error mimics an abstract method
+        raise NotImplementedError("Subclasses must implement play_sound()")
+
+# Child Class 1
+class Guitar(Instrument):
+    def __init__(self, name):
+        super().__init__(name)
+        
+    def play_sound(self):
+        return "Strum strum!"
+
+# Child Class 2
+class Piano(Instrument):
+    def __init__(self, name):
+        super().__init__(name)
+        
+    def play_sound(self):
+        return "Plink plonk!"
+
+# Using the classes
+my_guitar = Guitar("Acoustic Guitar")
+my_piano = Piano("Grand Piano")
+
+print(f"{my_guitar.name} says: {my_guitar.play_sound()}")
+print(f"{my_piano.name} says: {my_piano.play_sound()}")
